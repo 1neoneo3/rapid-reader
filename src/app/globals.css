@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700&family=Orbitron:wght@400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cyber-black: #0a0a0f;
+  --cyber-dark: #12121a;
+  --cyber-accent: #ff2d6a;
+  --cyber-glow: #00fff5;
+  --cyber-purple: #9d4edd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cyber-black);
+  color: white;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cyber-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cyber-accent), var(--cyber-purple));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--cyber-glow), var(--cyber-accent));
+}
+
+/* Grid background */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(0, 255, 245, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 245, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Glow effects */
+.glow-text {
+  text-shadow: 0 0 10px var(--cyber-glow), 0 0 20px var(--cyber-glow), 0 0 30px var(--cyber-glow);
+}
+
+.glow-accent {
+  text-shadow: 0 0 10px var(--cyber-accent), 0 0 20px var(--cyber-accent);
+}
+
+/* Button glow */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-glow:hover::before {
+  left: 100%;
+}
+
+/* Reading highlight */
+.reading-highlight {
+  background: linear-gradient(90deg, rgba(255, 45, 106, 0.3), rgba(157, 78, 221, 0.3));
+  border-left: 3px solid var(--cyber-accent);
+  padding-left: 1rem;
+  animation: highlight-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes highlight-pulse {
+  0%, 100% { background: linear-gradient(90deg, rgba(255, 45, 106, 0.3), rgba(157, 78, 221, 0.3)); }
+  50% { background: linear-gradient(90deg, rgba(255, 45, 106, 0.5), rgba(157, 78, 221, 0.5)); }
+}
+
+/* Wave animation bars */
+.wave-bar {
+  display: inline-block;
+  width: 4px;
+  height: 20px;
+  margin: 0 2px;
+  background: linear-gradient(180deg, var(--cyber-glow), var(--cyber-accent));
+  border-radius: 2px;
+  animation: wave-animation 1s ease-in-out infinite;
+}
+
+.wave-bar:nth-child(1) { animation-delay: 0s; }
+.wave-bar:nth-child(2) { animation-delay: 0.1s; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s; }
+.wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes wave-animation {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1.5); }
+}
+
+/* Markdown content styles */
+.markdown-content h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cyber-glow);
+  margin: 1.5rem 0 1rem;
+  text-shadow: 0 0 10px var(--cyber-glow);
+}
+
+.markdown-content h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cyber-accent);
+  margin: 1.25rem 0 0.75rem;
+}
+
+.markdown-content h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--cyber-purple);
+  margin: 1rem 0 0.5rem;
+}
+
+.markdown-content p {
+  line-height: 1.8;
+  margin: 0.75rem 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.markdown-content li {
+  margin: 0.25rem 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.markdown-content code {
+  background: rgba(157, 78, 221, 0.2);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'Fira Code', monospace;
+  color: var(--cyber-glow);
+}
+
+.markdown-content pre {
+  background: var(--cyber-dark);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 255, 245, 0.2);
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.markdown-content blockquote {
+  border-left: 3px solid var(--cyber-purple);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+
